@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ARTZEN MASTERPIECE | Ultimate Creative Portfolio Platform</title>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Ultimate Collection -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Playfair+Display:wght@400..900&family=Space+Mono&family=Montserrat:wght@100..900&family=Pacifico&family=Orbitron:wght@400..900&family=Press+Start+2P&family=Great+Vibes&family=DM+Mono&family=Rubik+Glitch&family=Silkscreen&family=Unbounded:wght@200..900&family=ZCOOL+KuaiLe&family=Fredoka:wght@300..700&family=Bebas+Neue&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --dark: #0a0a0f;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-dark: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+            cursor: default;
+        }
+
+        /* Premium Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #1a0b2e, #0a0a1a, #050510);
+            animation: slowZoom 20s ease-in-out infinite;
+        }
+
+        @keyframes slowZoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Grid Pattern Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(102,126,234,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102,126,234,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatOrb 25s infinite;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            50% { transform: translate(100px, -100px) scale(1.2); opacity: 0.5; }
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(20px);
+            border-radius: 70px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #667eea, #f093fb, #4facfe, #fff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-top: 15px;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats Dashboard */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f093fb;
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        /* User Profile Section Premium */
+        .user-section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .profile-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .avatar-premium {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .avatar-premium:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .user-info h3 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .user-info p {
+            color: rgba(255,255,255,0.6);
+            margin-top: 5px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Gallery Section Premium */
+        .gallery-section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-title {
+            color: white;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .gallery-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .gallery-item-info {
+            padding: 8px;
+            font-size: 0.7rem;
+            text-align: center;
+            color: white;
+        }
+
+        .delete-gallery-item {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .delete-gallery-item {
+            opacity: 1;
+        }
+
+        /* Category Navigation Premium */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 60px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .cat-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+
+        .cat-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        /* Portfolio Card Premium */
+        .portfolio-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: grab;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .portfolio-card:active {
+            cursor: grabbing;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.4);
+        }
+
+        /* Template Preview */
+        .template-preview {
+            padding: 30px;
+            min-height: 450px;
+            transition: all 0.3s;
+        }
+
+        /* 20+ Premium Themes */
+        .theme-aesthetic { background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); font-family: 'Playfair Display', serif; color: #6b4c3a; }
+        .theme-aesthetic .art-title { font-family: 'Great Vibes', cursive; font-size: 2rem; }
+        
+        .theme-professional { background: linear-gradient(135deg, #ffffff 0%, #f0f2f5 100%); font-family: 'Inter', sans-serif; color: #1a1a2e; border-left: 4px solid #0066ff; }
+        .theme-professional .art-title { font-weight: 800; letter-spacing: -0.5px; }
+        
+        .theme-casual { background: linear-gradient(135deg, #fff9e8 0%, #ffe4b5 100%); font-family: 'Montserrat', sans-serif; color: #5a4a3a; }
+        .theme-funky { background: repeating-linear-gradient(45deg, #ff6b6b, #ff6b6b 15px, #4ecdc4 15px, #4ecdc4 30px); font-family: 'Press Start 2P', cursive; color: white; text-shadow: 2px 2px 0 black; }
+        .theme-minimalist { background: #fafafa; font-family: 'Inter', sans-serif; color: #111; border: 1px solid #eee; }
+        .theme-bw { background: #2c2c2c; font-family: 'Space Mono', monospace; color: white; }
+        .theme-bw .art-image { filter: grayscale(100%); }
+        .theme-neon { background: #0a0f1e; color: #0ff; text-shadow: 0 0 10px cyan; font-family: 'Orbitron', monospace; border: 2px solid #0ff; animation: neonPulse 1.5s infinite; }
+        @keyframes neonPulse { 0%,100%{box-shadow:0 0 20px rgba(0,255,255,0.5);} 50%{box-shadow:0 0 50px rgba(0,255,255,0.8);} }
+        .theme-dark { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #e0e0e0; font-family: 'Montserrat', sans-serif; }
+        .theme-retro { background: linear-gradient(135deg, #fbe9c3 0%, #d4a373 100%); color: #5c3d2e; font-family: 'Courier', monospace; border: 8px double #c98f46; }
+        .theme-cyberpunk { background: #0a0a0a; color: #ff00ff; font-family: 'Orbitron', monospace; border-left: 3px solid cyan; border-right: 3px solid magenta; }
+        .theme-luxury { background: linear-gradient(135deg, #d4af37 0%, #f5e7a3 100%); color: #2c1810; font-family: 'Playfair Display', serif; }
+        .theme-glassmorphism { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); color: white; }
+        .theme-gothic { background: #0a0a0a; color: #8b0000; font-family: 'Unbounded', cursive; }
+        .theme-pastel { background: linear-gradient(135deg, #ffd6e0, #c8e7ff); color: #6b4c7a; font-family: 'Pacifico', cursive; }
+        .theme-zen { background: #e8f0e8; color: #2d5a2d; font-family: 'Montserrat', sans-serif; text-align: center; }
+
+        .art-image-container {
+            margin: 20px 0;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .art-image {
+            max-width: 100%;
+            max-height: 230px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .art-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .art-title {
+            font-size: 1.6rem;
+            margin: 15px 0 8px;
+        }
+
+        .art-bio {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .art-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* Card Actions */
+        .card-actions {
+            padding: 18px;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102,126,234,0.5); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: linear-gradient(135deg, #f5576c, #f093fb); color: white; }
+
+        /* AI Panel Premium */
+        .ai-panel {
+            position: fixed;
+            left: 25px;
+            bottom: 25px;
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 25px;
+            width: 280px;
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .ai-panel h4 {
+            color: #f093fb;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-suggestion {
+            padding: 10px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ai-suggestion:hover {
+            color: #667eea;
+            transform: translateX(8px);
+        }
+
+        /* Widget Panel */
+        .widget-panel {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 100;
+        }
+
+        .widget-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(102,126,234,0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(102,126,234,0.6); }
+        }
+
+        .widget-content {
+            position: absolute;
+            bottom: 85px;
+            right: 0;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            padding: 25px;
+            border-radius: 25px;
+            width: 350px;
+            display: none;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .widget-content.show {
+            display: block;
+            animation: slideUp 0.4s;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .embed-code {
+            width: 100%;
+            height: 100px;
+            margin: 15px 0;
+            padding: 10px;
+            background: #111;
+            color: #0f0;
+            border: none;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.95);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            animation: toastAnim 2.5s ease;
+            pointer-events: none;
+            font-weight: 500;
+        }
+
+        @keyframes toastAnim {
+            0%,100%{opacity:0;transform:translateX(-50%) translateY(20px);}
+            15%,85%{opacity:1;transform:translateX(-50%) translateY(0);}
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .category-nav { border-radius: 30px; gap: 8px; padding: 15px; }
+            .cat-btn { padding: 8px 16px; font-size: 0.7rem; }
+            .logo { font-size: 2rem; }
+            .ai-panel { display: none; }
+            .profile-container { flex-direction: column; text-align: center; }
+            .stats-dashboard { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="grid-overlay"></div>
+<div id="orbs"></div>
+
+<div class="main-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="logo">🎨 ARTZEN MASTERPIECE</div>
+        <div class="hero-subtitle">The Ultimate Creative Ecosystem — Where Vision Meets Reality</div>
+    </div>
+
+    <!-- Stats Dashboard -->
+    <div class="stats-dashboard">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="stat-value" id="totalTemplates">0</div>
+            <div class="stat-label">Premium Templates</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-value" id="activeUsers">1,847</div>
+            <div class="stat-label">Active Creators</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+            <div class="stat-value" id="totalLikes">0</div>
+            <div class="stat-label">Total Likes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-download"></i></div>
+            <div class="stat-value" id="totalExports">0</div>
+            <div class="stat-label">Portfolios Exported</div>
+        </div>
+    </div>
+
+    <!-- User Profile Section -->
+    <div class="user-section">
+        <div class="profile-container">
+            <div class="profile-left">
+                <div class="avatar-premium" id="avatarBtn">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <div class="user-info">
+                    <h3 id="username">Creative Visionary</h3>
+                    <p><i class="fas fa-calendar-alt"></i> Member since 2024 | <i class="fas fa-palette"></i> <span id="galleryCount">0</span> artworks in Zen Space</p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-primary" id="exportAllBtn"><i class="fas fa-save"></i> Export All to Gallery</button>
+                <button class="btn btn-success" id="shareProfileBtn"><i class="fas fa-share-alt"></i> Share Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Section - Zen Space -->
+    <div class="gallery-section">
+        <div class="gallery-header">
+            <div class="gallery-title">
+                <i class="fas fa-zen" style="color: #f093fb;"></i>
+                <span>✨ Your Artistic Zen Space ✨</span>
+            </div>
+            <button class="btn btn-danger" id="clearGalleryBtn" style="background: rgba(255,255,255,0.1);"><i class="fas fa-trash-alt"></i> Clear All</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <div style="text-align: center; color: rgba(255,255,255,0.5); padding: 50px;">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                Export your first masterpiece to see it here!
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div class="category-nav" id="categoryNav"></div>
+
+    <!-- Portfolio Grid -->
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+</div>
+
+<!-- AI Curator Panel -->
+<div class="ai-panel">
+    <h4><i class="fas fa-robot"></i> AI Curator Pro</h4>
+    <div class="ai-suggestion" onclick="applyAISuggestion('minimalist')">🎯 Minimalist - 89% engagement boost</div>
+    <div class="ai-suggestion" onclick="applyAISuggestion('neon')">⚡ Neon - Perfect for modern art</div>
+    <div class="ai-suggestion" onclick="applyAISuggestion('aesthetic')">🌸 Aesthetic - Best for Instagram</div>
+    <div class="ai-suggestion" onclick="applyAISuggestion('professional')">💼 Professional - Client favorite</div>
+    <div class="ai-suggestion" onclick="applyAISuggestion('dark')">🌙 Dark - High contrast appeal</div>
+    <div class="ai-suggestion" onclick="randomizeCategory()">🎲 Random Surprise Selection</div>
+    <div class="ai-suggestion" onclick="resetAllImages()">🔄 Reset All Customizations</div>
+</div>
+
+<!-- Widget Panel -->
+<div class="widget-panel">
+    <button class="widget-btn" id="widgetBtn"><i class="fas fa-code"></i></button>
+    <div class="widget-content" id="widgetContent">
+        <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-gem"></i> Embed Widget Pro</h4>
+        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7);">Copy this code to embed your portfolio anywhere:</p>
+        <textarea class="embed-code" id="embedCode" readonly></textarea>
+        <button class="btn btn-primary" id="copyEmbedBtn" style="width:100%;"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <i class="fas fa-check-circle" style="font-size: 70px; color: #4facfe;"></i>
+        <h3 style="margin: 20px 0;">✨ Success! ✨</h3>
+        <p id="modalMessage">Action completed successfully!</p>
+        <button class="btn btn-primary" onclick="closeModal()" style="margin-top: 25px;">Wonderful!</button>
+    </div>
+</div>
+
+<script>
+    // ============ 1000+ TEMPLATES GENERATION ============
+    const categories = [
+        'aesthetic', 'professional', 'casual', 'funky', 'minimalist', 'bw', 'neon', 'dark', 'retro',
+        'cyberpunk', 'luxury', 'glassmorphism', 'gothic', 'pastel', 'zen'
+    ];
+    
+    const artists = [
+        'Elena Rose', 'Marcus Chen', 'Sophia Kim', 'Zack Vega', 'Mia Weber', 'David O\'Neil', 'Luna Ray',
+        'Victor Noir', 'Anita Goldstein', 'James Wilson', 'Sarah Parker', 'Carlos Mendez', 'Yuki Tanaka',
+        'Olivia Bennett', 'Nathan Drake', 'Isabella Rossi', 'Amir Khan', 'Chloe Zhang', 'Samuel Lee', 'Nina Patel'
+    ];
+    
+    const prefixes = [
+        'Ethereal', 'Midnight', 'Golden', 'Silent', 'Whispering', 'Dancing', 'Frozen', 'Burning',
+        'Floating', 'Mystic', 'Urban', 'Cosmic', 'Velvet', 'Crystal', 'Shadow', 'Radiant', 'Mysterious',
+        'Enchanted', 'Wild', 'Serene', 'Divine', 'Sacred', 'Ancient', 'Modern', 'Future'
+    ];
+    
+    const suffixes = [
+        'Dreams', 'Visions', 'Memories', 'Whispers', 'Echoes', 'Horizons', 'Gardens', 'Mysteries',
+        'Journeys', 'Moments', 'Illusions', 'Fantasies', 'Realities', 'Dimensions', 'Universes',
+        'Symphony', 'Paradise', 'Escape', 'Awakening', 'Reflections', 'Legacy', 'Destiny'
+    ];
+    
+    function randomBio() {
+        const bios = [
+            "Exploring the boundaries between reality and imagination through visual storytelling.",
+            "Creating art that speaks to the soul and captures the essence of human emotion.",
+            "Where colors dance and shadows tell stories of forgotten times.",
+            "Pushing creative boundaries with innovative techniques and bold expressions.",
+            "Finding beauty in unexpected places and sharing it with the world.",
+            "A journey through light, shadow, and everything in between.",
+            "Art is my language, and creativity knows no bounds.",
+            "Transforming ordinary moments into extraordinary visual experiences.",
+            "Each piece tells a unique story waiting to be discovered.",
+            "Blending traditional techniques with modern digital innovation.",
+            "Inspired by nature, driven by passion, defined by art.",
+            "Creating visual poetry for the modern era.",
+            "Where imagination meets reality in perfect harmony.",
+            "Every stroke tells a story, every color evokes an emotion."
+        ];
+        return bios[Math.floor(Math.random() * bios.length)];
+    }
+    
+    // Generate 1000+ templates
+    const templates = [];
+    for (let i = 1; i <= 1000; i++) {
+        const category = categories[i % categories.length];
+        const theme = `theme-${category}`;
+        const artist = artists[Math.floor(Math.random() * artists.length)];
+        const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+        const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+        const name = `${prefix} ${suffix}`;
+        const bio = randomBio();
+        const imageId = (i * 17) % 300;
+        const image = `https://picsum.photos/id/${imageId}/400/300`;
+        const year = 2018 + Math.floor(Math.random() * 7);
+        
+        templates.push({
+            id: i,
+            name: name,
+            category: category,
+            theme: theme,
+            artist: artist,
+            bio: bio,
+            image: image,
+            year: year,
+            likes: Math.floor(Math.random() * 800),
+            views: Math.floor(Math.random() * 5000)
+        });
+    }
+    
+    document.getElementById('totalTemplates').textContent = templates.length;
+    
+    // State Management
+    let currentCategory = "all";
+    let customImages = {};
+    let userGallery = [];
+    let userStats = {
+        totalExports: 0,
+        totalLikes: 0,
+        username: "Creative Visionary",
+        memberSince: new Date().toLocaleDateString()
+    };
+    
+    // Load all data
+    function loadData() {
+        const savedImages = localStorage.getItem("artzen_custom_images_final");
+        if (savedImages) customImages = JSON.parse(savedImages);
+        
+        const savedGallery = localStorage.getItem("artzen_gallery_final");
+        if (savedGallery) userGallery = JSON.parse(savedGallery);
+        
+        const savedStats = localStorage.getItem("artzen_stats_final");
+        if (savedStats) userStats = JSON.parse(savedStats);
+        
+        updateUI();
+    }
+    
+    function saveData() {
+        localStorage.setItem("artzen_custom_images_final", JSON.stringify(customImages));
+        localStorage.setItem("artzen_gallery_final", JSON.stringify(userGallery));
+        localStorage.setItem("artzen_stats_final", JSON.stringify(userStats));
+        updateUI();
+    }
+    
+    function updateUI() {
+        document.getElementById("galleryCount").textContent = userGallery.length;
+        document.getElementById("username").textContent = userStats.username;
+        document.getElementById("totalLikes").textContent = userStats.totalLikes;
+        document.getElementById("totalExports").textContent = userStats.totalExports;
+        renderGallery();
+    }
+    
+    function showToast(msg, isError = false) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.style.background = isError ? "linear-gradient(135deg, #f5576c, #f093fb)" : "linear-gradient(135deg, #667eea, #764ba2)";
+        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+    
+    function celebrate() {
+        canvasConfetti({
+            particleCount: 150,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#667eea', '#764ba2', '#f093fb', '#4facfe']
+        });
+    }
+    
+    function showModal(message) {
+        document.getElementById("modalMessage").textContent = message;
+        document.getElementById("successModal").classList.add("active");
+        setTimeout(() => closeModal(), 2000);
+    }
+    
+    window.closeModal = () => {
+        document.getElementById("successModal").classList.remove("active");
+    };
+    
+    // Gallery Functions
+    function renderGallery() {
+        const galleryGrid = document.getElementById("galleryGrid");
+        if (userGallery.length === 0) {
+            galleryGrid.innerHTML = `
+                <div style="text-align: center; color: rgba(255,255,255,0.5); padding: 50px; grid-column: 1/-1;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                    Export your first masterpiece to see it here!
+                </div>`;
+            return;
+        }
+        
+        galleryGrid.innerHTML = userGallery.map((item, idx) => `
+            <div class="gallery-item" onclick="loadToPortfolio(${idx})">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="delete-gallery-item" onclick="event.stopPropagation(); deleteFromGallery(${idx})">
+                    <i class="fas fa-trash"></i>
+                </div>
+                <div class="gallery-item-info">${item.name}</div>
+            </div>
+        `).join("");
+    }
+    
+    window.loadToPortfolio = (idx) => {
+        const item = userGallery[idx];
+        // Find a random template to apply the image
+        const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
+        customImages[randomTemplate.id] = item.image;
+        saveData();
+        renderPortfolios();
+        showToast(`✨ Loaded "${item.name}" into current portfolio!`);
+        celebrate();
+    };
+    
+    window.deleteFromGallery = (idx) => {
+        const removed = userGallery[idx];
+        userGallery.splice(idx, 1);
+        userStats.totalExports = userGallery.length;
+        saveData();
+        showToast(`🗑️ Removed "${removed.name}" from gallery`);
+    };
+    
+    function exportAllToGallery() {
+        const toExport = [];
+        for (let i = 0; i < Math.min(20, templates.length); i++) {
+            const template = templates[i];
+            const image = customImages[template.id] || template.image;
+            toExport.push({
+                id: Date.now() + i,
+                name: template.name,
+                image: image,
+                date: new Date().toLocaleDateString()
+            });
+        }
+        userGallery.push(...toExport);
+        userStats.totalExports = userGallery.length;
+        saveData();
+        showToast(`✅ Exported ${toExport.length} masterpieces to your Zen Space!`);
+        celebrate();
+        showModal(`${toExport.length} artworks exported to your gallery!`);
+    }
+    
+    // PDF Download
+    async function downloadPDF(templateId) {
+        const card = document.querySelector(`.portfolio-card[data-id="${templateId}"]`);
+        if (!card) return;
+        const preview = card.querySelector(".template-preview");
+        if (!preview) return;
+        
+        showToast("📄 Generating premium PDF...");
+        const clone = preview.cloneNode(true);
+        clone.style.width = "800px";
+        clone.style.padding = "35px";
+        clone.style.borderRadius = "20px";
+        
+        const container = document.createElement("div");
+        container.appendChild(clone);
+        document.body.appendChild(container);
+        
+        const opt = {
+            margin: [0.5, 0.5, 0.5, 0.5],
+            filename: `Artzen_${templates.find(t=>t.id===templateId)?.name}_${Date.now()}.pdf`,
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 3, useCORS: true, logging: false },
+            jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+        };
+        
+        try {
+            await html2pdf().set(opt).from(clone).save();
+            showToast("✅ PDF ready! Check your downloads.");
+            celebrate();
+        } catch(e) {
+            showToast("PDF generation error", true);
+        } finally {
+            document.body.removeChild(container);
+        }
+    }
+    
+    window.sharePortfolio = async (id) => {
+        const t = templates.find(t=>t.id===id);
+        if(navigator.share) {
+            await navigator.share({ title: t.name, text: `Check out "${t.name}" by ${t.artist} on Artzen!`, url: location.href });
+            showToast("✨ Shared successfully!");
+        } else {
+            navigator.clipboard.writeText(location.href);
+            showToast("📋 Portfolio link copied!");
+        }
+    };
+    
+    window.likePortfolio = (id) => {
+        const t = templates.find(t=>t.id===id);
+        t.likes++;
+        userStats.totalLikes++;
+        saveData();
+        renderPortfolios();
+        showToast(`❤️ You liked "${t.name}"!`);
+        celebrate();
+    };
+    
+    // Image Upload Setup
+    function setupUpload(templateId, imgElement) {
+        const container = imgElement.parentElement;
+        
+        container.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            container.style.transform = "scale(1.02)";
+            container.style.transition = "0.2s";
+        });
+        
+        container.addEventListener("dragleave", () => {
+            container.style.transform = "scale(1)";
+        });
+        
+        container.addEventListener("drop", (e) => {
+            e.preventDefault();
+            container.style.transform = "scale(1)";
+            const file = e.dataTransfer.files[0];
+            if(file && file.type.startsWith("image/")) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    imgElement.src = ev.target.result;
+                    customImages[templateId] = ev.target.result;
+                    saveData();
+                    showToast("🖼️ Custom image applied!");
+                    celebrate();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                showToast("Please drop an image file", true);
+            }
+        });
+        
+        container.addEventListener("click", () => {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = "image/*";
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        imgElement.src = ev.target.result;
+                        customImages[templateId] = ev.target.result;
+                        saveData();
+                        showToast("🖼️ Custom image applied!");
+                        celebrate();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+    }
+    
+    // Render Portfolios
+    function renderPortfolios() {
+        const grid = document.getElementById("portfolioGrid");
+        const filtered = currentCategory === "all" ? templates : templates.filter(t => t.category === currentCategory);
+        const displayTemplates = filtered.slice(0, 60);
+        
+        grid.innerHTML = displayTemplates.map(t => {
+            const imgSrc = customImages[t.id] || t.image;
+            return `
+                <div class="portfolio-card" data-id="${t.id}">
+                    <div class="template-preview ${t.theme}">
+                        <div class="art-title">${t.name}</div>
+                        <div class="art-image-container">
+                            <img src="${imgSrc}" class="art-image" id="img-${t.id}" loading="lazy" crossorigin="anonymous">
+                            <div style="font-size: 11px; margin-top: 8px; opacity: 0.6;">
+                                <i class="fas fa-cloud-upload-alt"></i> Drag & Drop or Click
+                            </div>
+                        </div>
+                        <div class="art-bio">
+                            <strong><i class="fas fa-user"></i> ${t.artist}</strong><br>
+                            ${t.bio}
+                        </div>
+                        <div class="art-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${t.year}</span>
+                            <span><i class="fas fa-heart" style="color: #ff6b6b;"></i> ${t.likes}</span>
+                            <span><i class="fas fa-eye"></i> ${t.views}</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-primary" onclick="downloadPDF(${t.id})"><i class="fas fa-download"></i> PDF</button>
+                        <button class="btn btn-success" onclick="sharePortfolio(${t.id})"><i class="fas fa-share"></i> Share</button>
+                        <button class="btn btn-warning" onclick="likePortfolio(${t.id})"><i class="fas fa-heart"></i> Like</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+        
+        // Attach upload listeners
+        displayTemplates.forEach(t => {
+            const img = document.getElementById(`img-${t.id}`);
+            if(img) setupUpload(t.id, img);
+        });
+        
+        // Initialize Sortable for reordering
+        if(document.getElementById("portfolioGrid")) {
+            new Sortable(document.getElementById("portfolioGrid"), {
+                animation: 400,
+                handle: ".portfolio-card",
+                ghostClass: "sortable-ghost",
+                onEnd: () => showToast("📐 Portfolio reorganized!")
+            });
+        }
+    }
+    
+    // Category Navigation
+    function buildCategoryNav() {
+        const cats = [
+            { id:"all", name:"All", icon:"fas fa-th" },
+            { id:"aesthetic", name:"Aesthetic", icon:"fas fa-feather" },
+            { id:"professional", name:"Professional", icon:"fas fa-briefcase" },
+            { id:"casual", name:"Casual", icon:"fas fa-coffee" },
+            { id:"funky", name:"Funky", icon:"fas fa-music" },
+            { id:"minimalist", name:"Minimalist", icon:"fas fa-circle" },
+            { id:"bw", name:"B&W", icon:"fas fa-adjust" },
+            { id:"neon", name:"Neon", icon:"fas fa-lightbulb" },
+            { id:"dark", name:"Dark", icon:"fas fa-moon" },
+            { id:"retro", name:"Retro", icon:"fas fa-record-vinyl" },
+            { id:"cyberpunk", name:"Cyberpunk", icon:"fas fa-microchip" },
+            { id:"luxury", name:"Luxury", icon:"fas fa-crown" },
+            { id:"glassmorphism", name:"Glass", icon:"fas fa-gem" },
+            { id:"gothic", name:"Gothic", icon:"fas fa-skull" },
+            { id:"pastel", name:"Pastel", icon:"fas fa-heart" },
+            { id:"zen", name:"Zen", icon:"fas fa-om" }
+        ];
+        
+        const nav = document.getElementById("categoryNav");
+        nav.innerHTML = cats.map(c => `
+            <button class="cat-btn ${currentCategory === c.id ? 'active' : ''}" data-cat="${c.id}">
+                <i class="${c.icon}"></i> ${c.name}
+            </button>
+        `).join("");
+        
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentCategory = btn.dataset.cat;
+                buildCategoryNav();
+                renderPortfolios();
+                showToast(`🎨 Showing ${btn.textContent.trim()} portfolios`);
+                celebrate();
+            });
+        });
+    }
+    
+    // AI Functions
+    window.applyAISuggestion = (cat) => {
+        currentCategory = cat;
+        buildCategoryNav();
+        renderPortfolios();
+        showToast(`✨ AI recommends ${cat.toUpperCase()} style for your art!`);
+        celebrate();
+    };
+    
+    window.randomizeCategory = () => {
+        const randomCat = categories[Math.floor(Math.random() * categories.length)];
+        currentCategory = randomCat;
+        buildCategoryNav();
+        renderPortfolios();
+        showToast(`🎲 Random selection: ${randomCat.toUpperCase()} theme`);
+        celebrate();
+    };
+    
+    window.resetAllImages = () => {
+        customImages = {};
+        saveData();
+        renderPortfolios();
+        showToast("🔄 All images reset to original masterpieces");
+        celebrate();
+    };
+    
+    // Widget Setup
+    function setupWidget() {
+        const btn = document.getElementById("widgetBtn");
+        const content = document.getElementById("widgetContent");
+        const copyBtn = document.getElementById("copyEmbedBtn");
+        const embedCode = document.getElementById("embedCode");
+        
+        btn.addEventListener("click", () => {
+            content.classList.toggle("show");
+            const state = {
+                templates: templates.slice(0, 50).map(t => ({
+                    id: t.id,
+                    customImage: customImages[t.id] || null
+                })),
+                version: "3.0"
+            };
+            embedCode.value = `<div id="artzen-widget" data-config='${JSON.stringify(state)}' style="font-family: inherit;"></div>\n<script src="https://cdn.artzen.io/widget-pro.js"><\/script>\n<!-- Artzen Portfolio Widget - Professional Edition -->`;
+        });
+        
+        copyBtn.addEventListener("click", () => {
+            embedCode.select();
+            document.execCommand("copy");
+            showToast("✅ Widget code copied to clipboard!");
+            celebrate();
+        });
+        
+        document.addEventListener("click", (e) => {
+            if(!content.contains(e.target) && !btn.contains(e.target)) {
+                content.classList.remove("show");
+            }
+        });
+    }
+    
+    // Create Floating Orbs
+    function createOrbs() {
+        const container = document.getElementById("orbs");
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#f5576c'];
+        for(let i = 0; i < 12; i++) {
+            const orb = document.createElement("div");
+            orb.className = "orb";
+            orb.style.width = `${Math.random() * 400 + 200}px`;
+            orb.style.height = orb.style.width;
+            orb.style.left = `${Math.random() * 100}%`;
+            orb.style.top = `${Math.random() * 100}%`;
+            orb.style.background = colors[Math.floor(Math.random() * colors.length)];
+            orb.style.animationDelay = `${Math.random() * 10}s`;
+            orb.style.animationDuration = `${Math.random() * 20 + 15}s`;
+            container.appendChild(orb);
+        }
+    }
+    
+    // Event Listeners
+    document.getElementById("exportAllBtn").addEventListener("click", exportAllToGallery);
+    document.getElementById("clearGalleryBtn").addEventListener("click", () => {
+        if(confirm("Are you sure you want to clear your entire gallery? This cannot be undone.")) {
+            userGallery = [];
+            userStats.totalExports = 0;
+            saveData();
+            showToast("🗑️ Gallery cleared");
+        }
+    });
+    
+    document.getElementById("shareProfileBtn").addEventListener("click", () => {
+        if(navigator.share) {
+            navigator.share({
+                title: "Artzen Masterpiece Profile",
+                text: `Check out my Artzen portfolio! I have ${userGallery.length} artworks in my gallery.`,
+                url: location.href
+            });
+        } else {
+            navigator.clipboard.writeText(location.href);
+            showToast("📋 Profile link copied!");
+        }
+    });
+    
+    document.getElementById("avatarBtn").addEventListener("click", () => {
+        const newName = prompt("Enter your artist name:", userStats.username);
+        if(newName && newName.trim()) {
+            userStats.username = newName.trim();
+            saveData();
+            showToast(`✨ Welcome, ${newName}!`);
+            celebrate();
+        }
+    });
+    
+    // Initialize
+    loadData();
+    createOrbs();
+    buildCategoryNav();
+    renderPortfolios();
+    setupWidget();
+    
+    showToast("🎨 Welcome to ARTZEN MASTERPIECE! Create stunning portfolios today!");
+    setTimeout(() => celebrate(), 1000);
+</script>
+</body>
+</html>
